@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<style>
+body{
+  margin:0;height:100vh;
+  display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+  font-family:sans-serif;
+}
+.page{
+  animation:pageIn .8s ease-out forwards;
+}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(30px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.menu{
+  background:white;
+  padding:32px;
+  border-radius:26px;
+  width:300px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(255,150,180,.4);
+}
+button{
+  width:100%;
+  padding:16px;
+  margin:12px 0;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  background:#ffd6e8;
+  cursor:pointer;
+}
+button:hover{background:#ffb3d1}
+.enter-heart{
+  position:fixed;font-size:20px;
+  pointer-events:none;
+  animation:float 2s ease-out forwards;
+}
+@keyframes float{
+  from{opacity:0;transform:translateY(20px) scale(.5)}
+  to{opacity:0;transform:translateY(-120px) scale(1.4)}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="menu">
+    <h2>💖 เลือกดูเลยนะคะ</h2>
+    <button onclick="go('encourage.html')">💌 LOVE LETTER</button>
+    <button onclick="go('fortune.html')">🔮ดูดวงไหมคะ </button>
+    <button onclick="go('food.html')">🍽️ สุ่มเมนูอาหาร</button>
+    <button onclick="go('game.html')">🎮 เล่นเกม</button>
+  </div>
+</div>
+
+<script>
+function go(p){location.href=p}
+for(let i=0;i<10;i++){
+  const h=document.createElement('div');
+  h.className='enter-heart';h.textContent='💗';
+  h.style.left=Math.random()*100+'vw';
+  h.style.bottom='-20px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),2000);
+}
+</script>
+</body>
+</html>

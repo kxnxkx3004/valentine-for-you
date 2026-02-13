@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ดูดวงวันนี้ 🔮</title>
+<style>
+body{
+  margin:0;height:100vh;
+  display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+  font-family:sans-serif;
+}
+.page{
+  animation:pageIn .8s ease-out forwards;
+}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(40px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+.box{
+  background:white;
+  padding:32px;
+  border-radius:28px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(255,150,180,.4);
+}
+.result{
+  min-height:120px;
+  margin:20px 0;
+  font-size:18px;
+  color:#ff5c8a;
+}
+button{
+  padding:14px 24px;
+  border:none;
+  border-radius:20px;
+  background:#ffd6e8;
+  cursor:pointer;
+  font-size:16px;
+}
+button:hover{background:#ffb3d1}
+.back{
+  position:fixed;
+  top:16px;left:16px;
+  border:none;
+  border-radius:20px;
+  padding:8px 14px;
+  background:white;
+}
+.heart{
+  position:fixed;
+  font-size:24px;
+  pointer-events:none;
+  animation:burst 1.3s ease-out forwards;
+}
+@keyframes burst{
+  to{
+    transform:translate(var(--x),var(--y)) scale(1.8);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="back" onclick="history.back()">← กลับ</button>
+
+<div class="page">
+  <div class="box">
+    <h2>🔮 ดูดวงวันนี้</h2>
+    <div class="result" id="result">
+      ตั้งจิตอธิษฐานแล้วกดดูดวงเลยนะคะ 💫
+    </div>
+    <button onclick="drawFortune()">ดูดวง ✨</button>
+  </div>
+</div>
+
+<script>
+const fortunes=[
+"💖 วันนี้มีคนคิดถึงคุณมากกว่าที่คุณคิด",
+"✨ เรื่องเหนื่อย ๆ จะค่อย ๆ ดีขึ้น อย่าเพิ่งท้อ",
+"🌷 จะมีข่าวดีเล็ก ๆ ทำให้ยิ้มได้",
+"💫 ความพยายามของคุณกำลังจะออกดอก",
+"💌 มีคนคอยซัพพอร์ตคุณอยู่เงียบ ๆ",
+"🌸 วันนี้เหมาะกับการพักใจ",
+"💖 ถ้ารู้สึกไม่ไหว ลองกอดตัวเองดูนะ",
+"✨ สิ่งดี ๆ กำลังเดินมาหาคุณ",
+"🫶 คุณสำคัญกับใครบางคนมาก",
+"🌈 พรุ่งนี้จะเบากว่าวันนี้แน่นอน"
+];
+
+function drawFortune(){
+  result.textContent = fortunes[Math.floor(Math.random()*fortunes.length)];
+
+  for(let i=0;i<40;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='💗';
+    h.style.left='50%';
+    h.style.top='50%';
+    h.style.setProperty('--x',(Math.random()*500-250)+'px');
+    h.style.setProperty('--y',(Math.random()*500-250)+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1300);
+  }
+}
+</script>
+
+</body>
+</html>

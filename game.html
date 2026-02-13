@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เกมจับคู่อิโมจิ 🎮</title>
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+  font-family:sans-serif;
+}
+.container{
+  background:white;
+  padding:24px;
+  border-radius:28px;
+  box-shadow:0 20px 40px rgba(255,150,180,.4);
+  width:340px;
+  text-align:center;
+  animation:fadeIn .8s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+.card{
+  background:#ffd6e8;
+  border-radius:16px;
+  height:60px;
+  font-size:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+  transition:.3s;
+}
+.card.open,
+.card.matched{
+  background:#fff;
+}
+.card.matched{
+  pointer-events:none;
+}
+.win{
+  margin-top:16px;
+  font-size:18px;
+  color:#ff5c8a;
+}
+.back{
+  position:fixed;
+  top:16px;
+  left:16px;
+  padding:8px 14px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  cursor:pointer;
+}
+.heart{
+  position:fixed;
+  font-size:24px;
+  pointer-events:none;
+  animation:burst 1.2s ease-out forwards;
+}
+@keyframes burst{
+  to{
+    transform:translate(var(--x),var(--y)) scale(1.8);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="back" onclick="history.back()">← กลับ</button>
+
+<div class="container">
+  <h2>🎮 เกมจับคู่อิโมจิ</h2>
+  <div class="grid" id="grid"></div>
+  <div class="win" id="win"></div>
+</div>
+
+<script>
+const emojis = ['💖','💖','🍓','🍓','✨','✨','🐰','🐰','🌸','🌸','💌','💌'];
+let shuffled = emojis.sort(()=>0.5 - Math.random());
+let first = null;
+let lock = false;
+let matched = 0;
+
+const grid = document.getElementById('grid');
+const winText = document.getElementById('win');
+
+shuffled.forEach(e=>{
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.emoji = e;
+  card.textContent = '';
+  card.onclick = ()=>flip(card);
+  grid.appendChild(card);
+});
+
+function flip(card){
+  if(lock || card.classList.contains('open') || card.classList.contains('matched')) return;
+
+  card.classList.add('open');
+  card.textContent = card.dataset.emoji;
+
+  if(!first){
+    first = card;
+  }else{
+    if(first.dataset.emoji === card.dataset.emoji){
+      first.classList.add('matched');
+      card.classList.add('matched');
+      matched += 2;
+      first = null;
+
+      if(matched === emojis.length){
+        win();
+      }
+    }else{
+      lock = true;
+      setTimeout(()=>{
+        first.textContent = '';
+        card.textContent = '';
+        first.classList.remove('open');
+        card.classList.remove('open');
+        first = null;
+        lock = false;
+      },800);
+    }
+  }
+}
+
+function win(){
+  winText.textContent = 'เก่งมาก 💖 มารับรางวัลที่น้องคะน้าได้เลย';
+  for(let i=0;i<50;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='💗';
+    h.style.left='50%';
+    h.style.top='50%';
+    h.style.setProperty('--x',(Math.random()*600-300)+'px');
+    h.style.setProperty('--y',(Math.random()*600-300)+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1200);
+  }
+}
+</script>
+
+</body>
+</html>

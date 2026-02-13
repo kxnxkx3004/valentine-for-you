@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>กำลังใจ 💖</title>
+<style>
+body{
+  margin:0;height:100vh;
+  display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,#ffe1ee,#fff);
+  font-family:sans-serif;
+}
+.page{animation:pageIn .8s ease-out}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+.box{
+  background:white;padding:30px;
+  border-radius:26px;width:320px;text-align:center;
+}
+.msg{
+  min-height:70px;
+  font-size:18px;color:#ff5c8a;
+  margin:20px 0;
+}
+button{
+  padding:14px 22px;
+  border:none;border-radius:18px;
+  background:#ffd6e8;cursor:pointer;
+}
+.back{
+  position:fixed;top:16px;left:16px;
+  border:none;border-radius:20px;
+  padding:8px 14px;background:white;
+}
+.burst{
+  position:fixed;font-size:24px;
+  pointer-events:none;
+  animation:burst 1.2s ease-out forwards;
+}
+@keyframes burst{
+  to{transform:translate(var(--x),var(--y)) scale(1.8);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<button class="back" onclick="history.back()">← กลับ</button>
+
+<div class="page">
+  <div class="box">
+    <h2>💌 กำลังใจถึงพี่</h2>
+    <div class="msg" id="msg">กดเริ่มสุ่มนะคะ 💕</div>
+    <button onclick="randomMsg()">เริ่มสุ่ม ✨</button>
+  </div>
+</div>
+
+<script>
+const messages=[
+"สู้ ๆ นะคะพี่ หนูอยู่ข้าง ๆ เสมอ 💖",
+"วันนี้เหนื่อยก็พักได้ พรุ่งนี้เริ่มใหม่ 🌷",
+"พี่เก่งมากแล้วนะ 🤍",
+"ไม่ว่าผลจะเป็นยังไง พี่ก็มีค่า ✨",
+"ยิ้มให้ตัวเองหน่อยนะ 💕",
+"พี่ไม่ได้เดินคนเดียวนะ 💗",
+"เหนื่อยได้ แต่พี่เก่ง 🫶",
+"วันนี้ไม่ไหว ไม่เป็นไร 🌸",
+"พี่คือความภูมิใจ 💘",
+"ค่อย ๆ ไปก็ได้ 💫",
+"พี่ทำดีที่สุดแล้ว 🤍",
+"เชื่อในตัวเองนะ 💖",
+"พักบ้างก็ไม่ผิด 🌷",
+"พี่สมควรได้สิ่งดี ๆ ✨",
+"หนูกอดพี่แน่น ๆ 🤗"
+];
+
+function randomMsg(){
+  msg.textContent=messages[Math.floor(Math.random()*messages.length)];
+  for(let i=0;i<30;i++){
+    const h=document.createElement('div');
+    h.className='burst';h.textContent='💗';
+    h.style.left='50%';h.style.top='50%';
+    h.style.setProperty('--x',(Math.random()*400-200)+'px');
+    h.style.setProperty('--y',(Math.random()*400-200)+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1200);
+  }
+}
+</script>
+</body>
+</html>
+
